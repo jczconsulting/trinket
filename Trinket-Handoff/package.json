@@ -1,0 +1,1 @@
+{"name":"trinket-pilot","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test.mjs && node dashboard.test.mjs && node operator/test.mjs"},"dependencies":{"@electric-sql/pglite":"^0.6.4","@supabase/supabase-js":"^2.121.0","esbuild":"^0.28.2"},"devDependencies":{"jsdom":"^31.3.0"}}

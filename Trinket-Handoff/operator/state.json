@@ -1,0 +1,510 @@
+{
+  "brief": {
+    "time": "",
+    "zone": "",
+    "privateRoute": ""
+  },
+  "steps": [
+    {
+      "id": "pin",
+      "requires": [],
+      "task": "Confirm pin or private bookmark",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "preferences",
+      "requires": [],
+      "task": "Confirm daily local time, timezone and private delivery permission",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "scheduler",
+      "requires": [],
+      "task": "Check scheduled task access and existing tasks",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "brief",
+      "requires": [
+        "preferences",
+        "scheduler"
+      ],
+      "task": "Install and test daily brief",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "state",
+      "requires": [],
+      "task": "Verify durable private state, permission register and run log",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "inventory",
+      "requires": [],
+      "task": "Check identities, tools, budget and existing work",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "source",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Verify code, private repo and local tests",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "database",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Verify fresh staging schema and access isolation",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "deploy",
+      "requires": [
+        "source",
+        "database"
+      ],
+      "task": "Test restricted hosting, redirects and email",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "founder",
+      "requires": [
+        "deploy"
+      ],
+      "task": "Verify founder MFA, recovery and CRM isolation",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "draw",
+      "requires": [
+        "founder"
+      ],
+      "task": "Verify three accounts, nonmember denial and locked draw",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "google",
+      "requires": [
+        "deploy"
+      ],
+      "task": "Enable and test Google if selected",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "apple",
+      "requires": [
+        "deploy"
+      ],
+      "task": "Defer Apple until eligible and selected",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "mail",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Verify business sender and monitored inbox",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "policy",
+      "requires": [
+        "state",
+        "inventory"
+      ],
+      "task": "Record outreach, replies, posts and launch decisions separately",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "brand",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Verify rights, owner, handles, approved public details",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "facebook",
+      "requires": [
+        "brand",
+        "policy"
+      ],
+      "task": "Verify approved Facebook Page or record decline",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "instagram",
+      "requires": [
+        "brand",
+        "policy"
+      ],
+      "task": "Verify approved Instagram professional account or record decline",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "pinterest",
+      "requires": [
+        "brand",
+        "policy"
+      ],
+      "task": "Verify approved Pinterest business account or record decline",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "channels",
+      "requires": [
+        "brand",
+        "policy"
+      ],
+      "task": "Review every chosen channel including optional ones, verify admins, scopes and publication route",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "drafts",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Prepare two-week content queue and audience-specific replies",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "research",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Qualify ten makers and five organizers with sources",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "inbox",
+      "requires": [
+        "state",
+        "scheduler",
+        "policy",
+        "mail"
+      ],
+      "task": "Install inbox triage and test opt-outs",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "prospects",
+      "requires": [
+        "state",
+        "scheduler",
+        "policy",
+        "research"
+      ],
+      "task": "Install prospect job in draft mode until inbox and sends verified",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "content",
+      "requires": [
+        "state",
+        "scheduler",
+        "drafts"
+      ],
+      "task": "Install content generation and test private queue",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "publish",
+      "requires": [
+        "state",
+        "scheduler",
+        "policy",
+        "channels",
+        "content"
+      ],
+      "task": "Install posting checks and verify mode for each channel",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "health",
+      "requires": [
+        "state",
+        "scheduler"
+      ],
+      "task": "Set up daily health and Friday metrics",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "reviews",
+      "requires": [
+        "brief",
+        "health"
+      ],
+      "task": "Verify delivery, missed-run escalation and weekly audit",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "payments",
+      "requires": [
+        "founder"
+      ],
+      "task": "Optional Stripe sandbox and email checks",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "public",
+      "requires": [
+        "draw",
+        "brand",
+        "policy"
+      ],
+      "task": "Verify landing, consent, rights, privacy and separate launch approval",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "commerce",
+      "requires": [
+        "public",
+        "payments"
+      ],
+      "task": "Verify fulfillment, orders, safeguards and live authorization",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "hq",
+      "requires": [
+        "founder"
+      ],
+      "task": "Verify the private dashboard URL, tabs, MFA and nonowner denial",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "shortcut",
+      "requires": [
+        "hq"
+      ],
+      "task": "Put HQ link in pinned chat and confirm bookmark or desktop shortcut opens",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "feeds",
+      "requires": [
+        "hq",
+        "state"
+      ],
+      "task": "Verify source register, event counts, expense records and missing coverage",
+      "optional": false,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "measure",
+      "requires": [
+        "feeds",
+        "scheduler"
+      ],
+      "task": "Install and verify analytics, decisions and adjustment reviews",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "repair",
+      "requires": [
+        "source",
+        "scheduler"
+      ],
+      "task": "Verify monitoring, regression tests, staging fixes and alerts",
+      "optional": false,
+      "type": "job",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    },
+    {
+      "id": "domain",
+      "requires": [
+        "inventory"
+      ],
+      "task": "Review the domain shortlist with Bri, offer new names or defer at no cost",
+      "optional": true,
+      "type": "step",
+      "status": "pending",
+      "owner": "AI",
+      "receipt": "",
+      "checkedAt": null
+    }
+  ],
+  "permissions": [],
+  "channels": [],
+  "log": []
+}

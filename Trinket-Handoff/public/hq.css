@@ -1,0 +1,11 @@
+body.hq{max-width:1120px;margin:auto;padding:24px;background:#fff9ed;color:#301935;font:16px/1.5 system-ui}
+.hq header,.split,.hq nav,.hq #filters{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.hq img{vertical-align:middle}.hq h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.06em;line-height:1;margin:8px 0 20px}.hq h2{letter-spacing:-.035em}.hq small{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+.hq nav{justify-content:flex-start;border-block:2px solid;padding:12px 0}
+.hq button,.hq input,.hq select,.hq textarea{background:white;color:inherit;font:inherit;border:1.5px solid;border-radius:10px;padding:9px 12px;margin:0;width:auto;max-width:100%;box-sizing:border-box}
+.hq button{font-weight:700;cursor:pointer;background:#ff87b2}.hq nav button{background:transparent;border-color:transparent;font-size:15px}.hq nav button[aria-pressed=true],.hq button:hover{color:white;background:#321b38}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:14px;margin:18px 0}
+.tiles section,.hq aside,.scroll,.hq #save{border:2px solid #301935;border-radius:18px;padding:19px;background:white;box-shadow:0 3px #301935;overflow-wrap:anywhere}
+.tiles section{font-size:14px}.tiles section:first-child{background:#ffdf64}.tiles section:nth-child(3){background:#a1ecdc}.tiles strong{display:block;font-size:29px;letter-spacing:-1px}.hq aside{background:#ffe2ef}.hq aside h3{margin:6px 0}
+.scroll{overflow:auto;padding:10px 16px;margin:17px 0}.hq table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}.hq td,.hq th{padding:12px 9px;min-width:70px;max-width:350px;border-bottom:1px solid #eadfe5}.hq th{font-size:13px}.hq tr:last-child td{border:0}.hq td:first-child{font-weight:700}.hq #filters{padding:0;border:none;background:transparent;box-shadow:none;justify-content:flex-start}.hq #save{margin:20px 0}.hq #save label{display:block;margin-bottom:12px;font-weight:650}.hq #save :is(input,textarea,select){display:block;width:100%;font-weight:400}.hq .foot{font-size:13px}.hq a{color:inherit}.hq button+button{margin-left:4px}
+@media(max-width:560px){body.hq{padding:13px}.hq nav button{font-size:13px;padding:8px}.tiles{grid-template-columns:1fr 1fr;gap:9px}.tiles section{padding:12px}.tiles strong{font-size:23px}.hq small{font-size:10px}}
