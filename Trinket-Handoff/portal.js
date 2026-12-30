@@ -11,7 +11,7 @@ function fail(err){$('error').textContent=err.message||'Please try again.';scrol
 const swap=args=>check(api.rpc('swap',args))
 async function show(){
 if(!api){app.innerHTML='<article><h1>Ready for your own workspace.</h1><p>This copy has no connected account. Follow START-HERE in the handoff kit to activate your private pilot.</p><a href="./">Try the practice swap →</a></article>';return}
-const auth=api.auth, m=auth.mfa, session=(await check(auth.getSession())).session
+const auth=api.auth, session=
 if(!session){
 app.innerHTML=form('login','<h1>Join the pilot</h1><label>Email<input name=email required type=email></label>','Email me a sign-in link')+(CONFIG.google?b('google','Continue with Google'):'')+(CONFIG.apple?b('apple','Continue with Apple'):'')
 const redirectTo=location.origin+'/pilot.html'
@@ -19,7 +19,7 @@ bind('login',async({email})=>{await check(auth.signInWithOtp({email,options:{ema
 for(const provider of ['google','apple'])bind(provider,()=>check(auth.signInWithOAuth({provider,options:{redirectTo}})))
 return}
 $('out').innerHTML=b('logout','Sign out');bind('logout',async()=>{await check(auth.signOut({scope:'local'}));location.replace('/pilot.html')})
-if((await check(m.getAuthenticatorAssuranceLevel())).currentLevel!=='aal2'){
+
 let factor=(await check(m.listFactors())).totp[0]
 app.innerHTML='<h1>Verify your account</h1>'+(!factor?b('enroll','Set up an authenticator'):'')+'<div id=qr></div><div id=verify></div>'
 function ask(){$('verify').innerHTML=form('otp','<label>Authenticator code<input name=code required inputmode=numeric pattern="[0-9]{6}"></label>','Verify');bind('otp',async({code})=>{await check(m.challengeAndVerify({factorId:factor.id,code}));await show()})}
